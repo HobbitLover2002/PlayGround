@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#10121b" />
+  <title>Neon Vice — Las Vegas After Dark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neon Vice home"><span class="brand-mark">NV</span><span>NEON<span class="brand-light">VICE</span><small>LAS VEGAS · 1987</small></span></a>
+      <div class="top-actions"><div class="clock"><span class="live-dot"></span><span id="game-time">11:48 PM</span><small>THE STRIP</small></div><button class="icon-btn" id="map-btn" title="Map (M)">⌖</button><button class="icon-btn" id="pause-btn" title="Pause (P)">Ⅱ</button></div>
+    </header>
+    <section class="mission-card glass">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> CURRENT JOB <span id="mission-number">01 / 30</span></div>
+      <h1 id="mission-title">A little welcome</h1>
+      <p id="mission-desc">Meet Frankie outside the Lucky Star.</p>
+      <div class="mission-progress"><span id="mission-progress-bar"></span></div>
+      <div class="mission-foot"><span id="mission-objective">Go to the gold marker</span><span id="mission-reward">+$250</span></div>
+    </section>
+    <section class="stats glass"><div class="stat-line"><span>VITALS</span><strong id="health-value">100</strong></div><div class="bar health"><i id="health-bar"></i></div><div class="stat-line wanted-row"><span>WANTED</span><strong id="wanted-value">☆☆☆☆☆</strong></div><div class="stat-line cash-row"><span>POCKET CASH</span><strong id="money-value">$1,250</strong></div></section>
+    <section class="weapon glass"><div class="weapon-icon" id="weapon-icon">⌁</div><div><span class="tiny-label">EQUIPPED</span><strong id="weapon-name">Street Sweeper</strong><small><b id="ammo-value">24</b> <span>/ ∞</span></small></div><div class="weapon-key">R</div></section>
+    <div class="location"><span class="location-pin">◆</span><span><b id="district-name">NEON MILE</b><small>LAS VENTURAS, SAN ANDREAS</small></span></div>
+    <section class="objective-toast glass" id="toast"><span class="toast-icon">✦</span><span id="toast-text">Welcome to the city. Make it yours.</span></section>
+    <nav class="action-dock glass" aria-label="Game actions">
+      <button class="dock-item active" data-panel="missions"><span>▤</span><small>JOBS</small><kbd>J</kbd></button>
+      <button class="dock-item" data-panel="shop"><span>◈</span><small>DEALER</small><kbd>B</kbd></button>
+      <button class="dock-item" data-panel="wardrobe"><span>♟</span><small>STYLE</small><kbd>U</kbd></button>
+      <button class="dock-item" data-panel="garage"><span>▰</span><small>GARAGE</small><kbd>G</kbd></button>
+      <button class="dock-item" data-panel="cards"><span>✦</span><small>CARDS</small><em id="card-count">0/10</em></button>
+      <button class="dock-item" data-panel="cheats"><span>⚡</span><small>CHEATS</small></button>
+    </nav>
+    <div class="controls-hint"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE</span><i></i><span><kbd>SPACE</kbd> FIRE</span><i></i><span><kbd>E</kbd> INTERACT</span></div>
+    <div id="panel-backdrop" class="panel-backdrop"></div>
+    <aside id="side-panel" class="side-panel glass" aria-live="polite"></aside>
+    <div id="modal-backdrop" class="modal-backdrop"><div id="modal" class="modal glass"></div></div>
+    <div id="mobile-controls" class="mobile-controls"><div class="dpad"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div></div><button class="mobile-fire" id="mobile-fire">FIRE</button><button class="mobile-interact" id="mobile-interact">E</button></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
